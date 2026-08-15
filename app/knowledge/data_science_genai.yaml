@@ -1,0 +1,92 @@
+# Role-stream knowledge pack: Data Science / Gen AI.
+# High-visibility keywords, tools, certs, frameworks, and writing rules
+# that ATS systems and recruiters screen for in this stream.
+stream: data_science_genai
+label: "Data Science / Gen AI"
+
+section_order: [summary, skills, experience, projects, education]
+
+achievement_template: >-
+  Action verb + tech stack + quantified impact (latency, accuracy, cost,
+  users, revenue).
+
+keywords:
+  core:
+    - Python
+    - SQL
+    - Machine Learning
+    - Deep Learning
+    - NLP
+    - LLM
+    - RAG
+    - Generative AI
+    - Prompt Engineering
+    - Fine-tuning
+    - Feature Engineering
+    - Model Evaluation
+    - A/B Testing
+    - Data Pipelines
+    - ETL
+    - MLOps
+    - Statistical Analysis
+    - Experimentation
+    - Time Series
+    - Recommendation Systems
+    - Computer Vision
+    - Embeddings
+    - Vector Databases
+
+  frameworks:
+    - scikit-learn
+    - PyTorch
+    - TensorFlow
+    - LangChain
+    - LlamaIndex
+    - Hugging Face
+    - Apache Spark
+    - Pandas
+    - NumPy
+    - Dask
+
+  tools:
+    - Airflow
+    - dbt
+    - Databricks
+    - Snowflake
+    - BigQuery
+    - Redshift
+    - Docker
+    - Kubernetes
+    - MLflow
+    - Weights & Biases
+    - FastAPI
+    - Streamlit
+    - AWS SageMaker
+    - Azure ML
+    - GCP Vertex AI
+    - Git
+
+  certifications:
+    - AWS ML Specialty
+    - Google Professional Data Engineer
+    - Azure Data Scientist
+    - TensorFlow Developer
+    - Databricks ML
+
+  action_verbs:
+    - Built
+    - Deployed
+    - Optimized
+    - Automated
+    - Evaluated
+    - Shipped
+    - Scaled
+    - Fine-tuned
+    - Trained
+    - Engineered
+    - Reduced
+    - Increased
+    - Improved
+    - Designed
+    - Implemented
+    - Productionized

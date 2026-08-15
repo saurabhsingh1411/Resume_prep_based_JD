@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Resume Optimizer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%234f46e5'/></svg>">
+  <link rel="stylesheet" href="/static/style.css?v=6">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo">✦</span>
+        <div>
+          <h1>AI Resume Optimizer</h1>
+          <p>One-page, ATS-optimized resumes tailored to a job description</p>
+        </div>
+      </div>
+      <div class="model-badges">
+        <span class="badge">Claude Sonnet</span>
+        <span class="badge">DeepSeek V4</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ INPUTS ============ -->
+    <section class="card inputs">
+      <h2>1 · Your details</h2>
+
+      <label class="field-label" for="role">Target role stream</label>
+      <div class="pill-group" id="role-group">
+        <button type="button" class="pill active" data-role="data_science_genai">Data Science / Gen AI</button>
+        <button type="button" class="pill" data-role="cyber_security">Cyber Security</button>
+      </div>
+
+      <label class="field-label">Resume <span class="hint">(PDF, DOCX, TXT, MD, HTML)</span></label>
+      <label class="dropzone" id="resume-drop" for="resume" role="button" tabindex="0">
+        <span class="dz-icon">⬆</span>
+        <span class="dz-title" id="resume-title">Click or drop your resume here</span>
+        <span class="dz-sub">Text is read locally — nothing is stored</span>
+      </label>
+      <input type="file" id="resume" accept=".pdf,.docx,.txt,.md,.html,.htm" hidden>
+
+      <label class="field-label" for="jd">Job description</label>
+      <div class="seg" id="jd-mode">
+        <button type="button" class="seg-btn active" data-mode="text">Paste text</button>
+        <button type="button" class="seg-btn" data-mode="file">Upload file</button>
+      </div>
+      <textarea id="jd" rows="7" placeholder="Paste the job description here…"></textarea>
+      <label class="dropzone dz-small" id="jd-drop" for="jd-file" role="button" tabindex="0" style="display:none">
+        <span id="jd-title">Click or drop the JD file</span>
+      </label>
+      <input type="file" id="jd-file" accept=".pdf,.docx,.txt,.md,.html,.htm" hidden>
+
+      <label class="field-label" for="constraints">Output constraints <span class="hint">(optional)</span></label>
+      <textarea id="constraints" rows="2" placeholder="e.g. Keep it strictly one page · emphasize threat hunting · target a UK-style CV"></textarea>
+
+      <h2 class="mt">2 · AI engine</h2>
+
+      <label class="field-label" for="provider">Provider</label>
+      <div class="seg" id="provider-group">
+        <button type="button" class="seg-btn active" data-provider="">Auto</button>
+        <button type="button" class="seg-btn" data-provider="anthropic">Anthropic</button>
+        <button type="button" class="seg-btn" data-provider="deepseek">DeepSeek</button>
+      </div>
+
+      <label class="field-label" for="apikey">API key <span class="hint">(used only for this request)</span></label>
+      <div class="key-row">
+        <input type="password" id="apikey" placeholder="sk-ant-… or sk-…" autocomplete="off">
+        <button type="button" id="toggle-key" class="ghost" title="Show / hide">👁</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn-estimate" class="btn secondary">Estimate cost</button>
+        <button type="button" id="btn-generate" class="btn primary">✨ Generate resume</button>
+      </div>
+
+      <div id="estimate-box" class="estimate" hidden></div>
+      <div id="error-box" class="error" hidden></div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="card results">
+      <h2>Result</h2>
+      <div id="empty-state" class="empty">
+        <div class="empty-icon">📄</div>
+        <p>Fill in your details and hit <strong>Generate</strong>.<br>Your tailored one-page resume will appear here.</p>
+      </div>
+
+      <div id="loading" class="loading" hidden>
+        <div class="spinner"></div>
+        <p id="loading-text">Analyzing the job description…</p>
+      </div>
+
+      <div id="result" hidden>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Keyword coverage</div>
+            <div class="meter"><div id="coverage-bar" class="meter-fill"></div></div>
+            <div class="metric-value" id="coverage-num">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">One page</div>
+            <div class="badge big" id="onepage-badge">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Cost (est.)</div>
+            <div class="metric-value" id="cost-num">—</div>
+          </div>
+        </div>
+
+        <div class="downloads">
+          <button class="btn" id="btn-html">Download HTML</button>
+          <button class="btn" id="btn-md">Download Markdown</button>
+          <button class="btn" id="btn-pdf">Print / Save as PDF</button>
+        </div>
+
+        <div class="chips-block" id="coverage-missing" hidden>
+          <div class="chips-title">Missing keywords — consider these in a revised draft:</div>
+          <div class="chips" id="missing-chips"></div>
+        </div>
+
+        <iframe id="preview" title="Generated resume preview" sandbox=""></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Your resume and API key stay private — keys are never stored. BYOK: you pay only for your own usage.</footer>
+  <script src="/static/app.js?v=6"></script>
+</body>
+</html>

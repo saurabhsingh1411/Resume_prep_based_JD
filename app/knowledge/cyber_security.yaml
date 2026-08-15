@@ -1,0 +1,97 @@
+# Role-stream knowledge pack: Cyber Security.
+# High-visibility keywords, tools, certs, frameworks, and writing rules
+# that ATS systems and recruiters screen for in this stream.
+stream: cyber_security
+label: "Cyber Security"
+
+section_order: [summary, competencies, certifications, experience, education]
+
+achievement_template: >-
+  Action verb + tool/framework + measurable outcome (e.g. detection rate,
+  MTTR, risk score, % of incidents reduced).
+
+keywords:
+  core:
+    - SIEM
+    - SOC
+    - Incident Response
+    - Threat Hunting
+    - Intrusion Detection
+    - Malware Analysis
+    - Network Security
+    - Endpoint Security
+    - EDR
+    - XDR
+    - Vulnerability Management
+    - Penetration Testing
+    - Security Operations
+    - Threat Intelligence
+    - Digital Forensics
+    - Identity and Access Management
+    - IAM
+    - Zero Trust
+    - Cloud Security
+    - Application Security
+    - Log Analysis
+    - Security Automation
+
+  frameworks:
+    - MITRE ATT&CK
+    - NIST CSF
+    - NIST 800-53
+    - ISO 27001
+    - OWASP
+    - CIS Benchmarks
+    - SOC 2
+    - PCI DSS
+    - GDPR
+    - Cyber Kill Chain
+
+  tools:
+    - Splunk
+    - IBM QRadar
+    - Elastic Stack
+    - Wireshark
+    - Burp Suite
+    - Nmap
+    - Metasploit
+    - Nessus
+    - Qualys
+    - CrowdStrike Falcon
+    - Microsoft Defender
+    - Azure Sentinel
+    - KQL
+    - Suricata
+    - Snort
+    - Kali Linux
+    - OpenVAS
+    - HashiCorp Vault
+
+  certifications:
+    - CISSP
+    - CEH
+    - OSCP
+    - Security+
+    - CISM
+    - CompTIA CySA+
+    - GIAC
+    - CISA
+    - AWS Certified Security
+    - AZ-500
+
+  action_verbs:
+    - Hardened
+    - Detected
+    - Remediated
+    - Mitigated
+    - Monitored
+    - Audited
+    - Triaged
+    - Investigated
+    - Neutralized
+    - Secured
+    - Automated
+    - Assessed
+    - Implemented
+    - Contained
+    - Reduced

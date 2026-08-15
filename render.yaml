@@ -1,0 +1,16 @@
+# Render blueprint — deploy this repo to Render's free tier:
+#   1. Push to GitHub
+#   2. New > Blueprint (or Web Service) > connect repo
+#   3. Use this render.yaml automatically
+# Free web services sleep after 15 min idle and cold-start on the next request (~1 min).
+services:
+  - type: web
+    name: ai-resume-optimizer
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
